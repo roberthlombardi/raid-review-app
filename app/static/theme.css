@@ -435,3 +435,127 @@ a[class*="cls-"]:hover { text-decoration: underline; }
 
 /* Welcome page (no guild tracked yet) */
 .rr-welcome { max-width: 36rem; margin: 0 auto; padding: 10vh 1rem 0; }
+
+/* ---------- Dark mode: "Desert Khaki" after dark ----------
+   Espresso / olive-brown instead of black, warm cream text instead of white. Surfaces are a light
+   tint over the gradient (the reverse of the light theme's dark tint). Switched by the sidebar
+   toggle (theme.js: data-bs-theme on <html>, saved in localStorage; no choice = follow Windows). */
+[data-bs-theme="dark"] {
+  --rr-gradient: linear-gradient(38.99deg, #2a2620 12.92%, #2b271d 32.92%, #2e2a1c 52.11%);
+  --rr-bg: #332e25;
+  --rr-sidebar: rgba(20, 17, 12, 0.35);
+  --rr-surface: rgba(52, 46, 36, 0.72);
+  --rr-surface-2: rgba(255, 236, 190, 0.05);
+  --rr-hover: rgba(255, 236, 190, 0.05);
+  --rr-active: rgba(255, 236, 190, 0.10);
+  --rr-border: rgba(255, 236, 190, 0.12);
+  --rr-text: #e8dfc8;
+  --rr-text-strong: #f6efdc;
+  --rr-muted: #a89c7e;
+  --rr-accent: #5865f2;
+  --rr-accent-hover: #6d78f4;
+  --rr-success: #3fb871;
+  --rr-warning: #e0a83a;
+  --rr-danger: #ef5a5f;
+  --rr-raised: #38322a;      /* dropdowns, modals: opaque, a step above the page */
+  --rr-tint: rgba(255, 236, 190, 0.08);
+  --rr-tint-2: rgba(255, 236, 190, 0.14);
+  --rr-shadow: rgba(0, 0, 0, 0.35);
+
+  --bs-link-color: #8c95ff;
+  --bs-link-color-rgb: 140, 149, 255;
+  --bs-link-hover-color: #b0b6ff;
+  --bs-link-hover-color-rgb: 176, 182, 255;
+  color-scheme: dark;
+}
+html[data-bs-theme="dark"] { background: #27231c; }
+
+[data-bs-theme="dark"] .form-select:focus, [data-bs-theme="dark"] .form-control:focus { background-color: #3a342a; }
+[data-bs-theme="dark"] .form-check-input { background-color: #3a342a; border-color: rgba(255, 236, 190, 0.3); }
+[data-bs-theme="dark"] .form-check-input:checked { background-color: var(--rr-accent); border-color: var(--rr-accent); }
+
+[data-bs-theme="dark"] .btn-outline-secondary, [data-bs-theme="dark"] .btn-secondary, [data-bs-theme="dark"] .rr-btn-ghost {
+  --bs-btn-bg: var(--rr-tint); --bs-btn-hover-bg: var(--rr-tint-2); --bs-btn-active-bg: rgba(255, 236, 190, 0.2); }
+[data-bs-theme="dark"] .btn-outline-primary { --bs-btn-color: #8c95ff; --bs-btn-border-color: rgba(140, 149, 255, 0.5); --bs-btn-hover-color: #fff; }
+[data-bs-theme="dark"] .btn-outline-warning { --bs-btn-border-color: rgba(224, 168, 58, 0.45); --bs-btn-hover-color: #2a230a; }
+[data-bs-theme="dark"] .btn-outline-success, [data-bs-theme="dark"] .btn-success {
+  --bs-btn-bg: #2e9a5c; --bs-btn-border-color: #2e9a5c; --bs-btn-hover-bg: #38ad68; --bs-btn-hover-border-color: #38ad68; }
+[data-bs-theme="dark"] .btn-link { --bs-btn-color: #8c95ff; --bs-btn-hover-color: #b0b6ff; }
+:where([data-bs-theme="dark"]) a { color: #8c95ff; }   /* :where keeps it as weak as the plain "a" rule */
+:where([data-bs-theme="dark"]) a:hover { color: #b0b6ff; }
+[data-bs-theme="dark"] .btn-close { filter: invert(1) grayscale(1) brightness(1.6); }
+
+[data-bs-theme="dark"] .card, [data-bs-theme="dark"] .table-responsive, [data-bs-theme="dark"] .rr-card,
+[data-bs-theme="dark"] .rr-stat, [data-bs-theme="dark"] .rr-hero { box-shadow: 0 1px 2px var(--rr-shadow); }
+[data-bs-theme="dark"] .rr-hero .rr-stat { background: rgba(255, 236, 190, 0.04); box-shadow: none; }
+
+[data-bs-theme="dark"] .badge.bg-success, [data-bs-theme="dark"] .badge.text-bg-success { background: rgba(63, 184, 113, 0.16) !important; }
+[data-bs-theme="dark"] .badge.bg-warning { background: rgba(224, 168, 58, 0.16) !important; }
+[data-bs-theme="dark"] .badge.bg-danger, [data-bs-theme="dark"] .badge.text-bg-danger { background: rgba(239, 90, 95, 0.16) !important; }
+[data-bs-theme="dark"] .badge.bg-secondary, [data-bs-theme="dark"] .badge.text-bg-secondary { background: var(--rr-tint-2) !important; }
+[data-bs-theme="dark"] .badge.bg-primary { background: rgba(88, 101, 242, 0.22) !important; color: #b0b6ff !important; }
+[data-bs-theme="dark"] .rr-live { background: rgba(239, 90, 95, 0.16); }
+[data-bs-theme="dark"] .rr-by-hand { background: rgba(255, 236, 190, 0.12); }
+
+[data-bs-theme="dark"] .alert-success { background: rgba(63, 184, 113, 0.12); color: #8fe0b0; border-color: rgba(63, 184, 113, 0.3); }
+[data-bs-theme="dark"] .alert-danger { background: rgba(239, 90, 95, 0.12); color: #ffb0b2; border-color: rgba(239, 90, 95, 0.3); }
+[data-bs-theme="dark"] .alert-warning { background: rgba(224, 168, 58, 0.12); color: #f2cf86; border-color: rgba(224, 168, 58, 0.3); }
+[data-bs-theme="dark"] .alert-info { background: rgba(88, 101, 242, 0.14); color: #c0c5ff; border-color: rgba(88, 101, 242, 0.35); }
+
+[data-bs-theme="dark"] .nav-tabs .nav-link:hover { border-bottom-color: rgba(255, 236, 190, 0.25); }
+[data-bs-theme="dark"] .dropdown-menu { --bs-dropdown-bg: var(--rr-raised); --bs-dropdown-link-color: var(--rr-text);
+  --bs-dropdown-link-hover-color: var(--rr-text-strong); --bs-dropdown-header-color: var(--rr-muted);
+  --bs-dropdown-divider-bg: var(--rr-border); box-shadow: 0 10px 28px var(--rr-shadow); }
+[data-bs-theme="dark"] .modal-content { background: var(--rr-raised); }
+
+[data-bs-theme="dark"] .rr-chart .band-1 { fill: rgba(88, 101, 242, 0.14); }
+[data-bs-theme="dark"] .rr-chart .band-2 { fill: rgba(63, 184, 113, 0.12); }
+[data-bs-theme="dark"] .rr-chart .band-3 { fill: rgba(224, 168, 58, 0.13); }
+[data-bs-theme="dark"] .rr-chart .band-4 { fill: rgba(239, 90, 95, 0.12); }
+[data-bs-theme="dark"] .rr-chart .band-int { fill: rgba(255, 236, 190, 0.10); }
+[data-bs-theme="dark"] .rr-chart .night { stroke: rgba(255, 236, 190, 0.25); }
+[data-bs-theme="dark"] .rr-chart .pull { fill: #d6b98a; stroke: #2b271d; }
+[data-bs-theme="dark"] .rr-chart .kill { stroke: #2b271d; }
+[data-bs-theme="dark"] .rr-bar { background: var(--rr-tint); }
+
+[data-bs-theme="dark"] .rr-role-tank { color: #7fb0ea; background: rgba(127, 176, 234, 0.15); }
+[data-bs-theme="dark"] .rr-role-healer { color: #6fd39a; background: rgba(111, 211, 154, 0.14); }
+[data-bs-theme="dark"] .rr-role-dps { color: #f08a78; background: rgba(240, 138, 120, 0.14); }
+[data-bs-theme="dark"] .rr-role-lg, [data-bs-theme="dark"] .rr-avatar { box-shadow: 0 2px 8px var(--rr-shadow); }
+[data-bs-theme="dark"] .rr-avatar { border-color: var(--rr-raised); }
+
+[data-bs-theme="dark"] .rr-empty { background: rgba(255, 236, 190, 0.03); border-color: rgba(255, 236, 190, 0.2); }
+[data-bs-theme="dark"] .rr-chip { background: var(--rr-tint); }
+[data-bs-theme="dark"] .rr-parse-chip { background: rgba(255, 236, 190, 0.04); }
+[data-bs-theme="dark"] .rr-parse-chip:hover { background: var(--rr-tint); }
+[data-bs-theme="dark"] .mech-chip:hover { background: var(--rr-tint-2); }
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb { background: rgba(255, 236, 190, 0.2); }
+
+/* Parses: Warcraft Logs' own colour bands, which are made for dark backgrounds. */
+[data-bs-theme="dark"] .pc-gold { color: #e5cc80; } [data-bs-theme="dark"] .pc-pink { color: #e268a8; }
+[data-bs-theme="dark"] .pc-orange { color: #ff8000; } [data-bs-theme="dark"] .pc-purple { color: #a335ee; }
+[data-bs-theme="dark"] .pc-blue { color: #0070ff; } [data-bs-theme="dark"] .pc-green { color: #1eff00; }
+[data-bs-theme="dark"] .pc-grey { color: #9d9d9d; }
+
+/* Class colours: Warcraft Logs' originals (made for dark backgrounds). */
+[data-bs-theme="dark"] .cls-death-knight { color: #c41e3a !important; }
+[data-bs-theme="dark"] .cls-demon-hunter { color: #a330c9 !important; }
+[data-bs-theme="dark"] .cls-druid { color: #ff7c0a !important; }
+[data-bs-theme="dark"] .cls-evoker { color: #33937f !important; }
+[data-bs-theme="dark"] .cls-hunter { color: #aad372 !important; }
+[data-bs-theme="dark"] .cls-mage { color: #3fc7eb !important; }
+[data-bs-theme="dark"] .cls-monk { color: #00ff98 !important; }
+[data-bs-theme="dark"] .cls-paladin { color: #f48cba !important; }
+[data-bs-theme="dark"] .cls-priest { color: #ffffff !important; }
+[data-bs-theme="dark"] .cls-rogue { color: #fff468 !important; }
+[data-bs-theme="dark"] .cls-shaman { color: #0070dd !important; }
+[data-bs-theme="dark"] .cls-warlock { color: #8788ee !important; }
+[data-bs-theme="dark"] .cls-warrior { color: #c69b6d !important; }
+
+/* Theme toggle (bottom of the sidebar). */
+.rr-sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.rr-sidebar-foot .rr-update { margin-top: 0; }
+.rr-theme-toggle svg { width: 18px; height: 18px; }
+.rr-theme-toggle .rr-icon-sun { display: none; }
+[data-bs-theme="dark"] .rr-theme-toggle .rr-icon-sun { display: inline; }
+[data-bs-theme="dark"] .rr-theme-toggle .rr-icon-moon { display: none; }
